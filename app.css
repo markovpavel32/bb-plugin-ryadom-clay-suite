@@ -1,0 +1,7 @@
+.ry-suite { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.ry-suite .ry-component, .ry-suite .ry-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 0; }
+.ry-suite .ry-component { justify-content: space-between; border-bottom: 1px solid var(--border); }
+.ry-suite p, .ry-suite .ry-component div div { color: var(--muted-foreground); }
+.ry-suite button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.ry-suite button:hover { background: var(--accent); }
+.ry-suite button:disabled { opacity: .6; cursor: wait; }
