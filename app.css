@@ -5,3 +5,6 @@
 .ry-suite button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
 .ry-suite button:hover { background: var(--accent); }
 .ry-suite button:disabled { opacity: .6; cursor: wait; }
+.ry-suite button.ry-sync { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }
+.ry-suite button.ry-sync:hover { filter: brightness(.94); }
+.ry-suite small, .ry-suite [role="alert"] { color: var(--destructive); }

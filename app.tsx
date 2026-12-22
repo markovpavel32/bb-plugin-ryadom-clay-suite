@@ -34,31 +34,34 @@ function Settings() {
     return () => { seq.current++; };
   }, []);
   useEffect(() => {
-    if (busy || error || !data?.rows.some(r => r.busy)) return;
+    if (busy || error || !data?.syncing) return;
     const timer = window.setTimeout(() => void run(load), 1800);
     return () => window.clearTimeout(timer);
   }, [busy, data, error]);
   return <section className="ry-suite">
-    <p>Компоненты обновляются отдельно. Выбор темы и списка тредов меняется только по кнопке.</p>
+    <p>Suite установит недостающие плагины, обновит комплект до последних стабильных версий и включит тему, сайдбар и чат Clay.</p>
     {data?.rows.map(r => {
       const target = r.id === "clay-sidebar" ? "sidebar" : r.id === "ryadom-clay" ? "theme" : null;
       return <div key={r.id} className="ry-component">
         <div><strong>{r.title}</strong> {r.version}
-          <div>{r.busy && r.status === "running" ? labels.installing : labels[r.status] ?? r.status}
+          <div>{r.busy ? r.detail : labels[r.status] ?? r.status}
             {r.update && " · Доступна " + r.update}</div>
-          {r.detail && <small>{r.detail}</small>}
+          {!r.busy && r.detail && <small>{r.detail}</small>}
         </div>
         {r.ready && target && (data[target] ? <span>Выбрано</span> :
-          <button disabled={busy} onClick={() => run(() => rpc.call("activate", target))}>
+          <button disabled={busy || data.syncing} onClick={() => run(() => rpc.call("activate", target))}>
             {target === "theme" ? "Применить тему" : "Выбрать сайдбар"}
           </button>)}
       </div>;
     })}
+    {data?.checked && !data.syncing && data.theme && data.sidebar && !error &&
+      <p role="status">Комплект актуален и активен</p>}
     {error && <p role="alert">{error}</p>}
     <div className="ry-actions">
-      <button disabled={busy} onClick={() => run(load)}>Обновить статус</button>
-      {data?.rows.some(r => ["missing","failed","unknown"].includes(r.status)) &&
-        <button disabled={busy} onClick={() => run(() => rpc.call("install_missing"))}>Установить недостающие</button>}
+      <button className="ry-sync" disabled={busy || data?.syncing} onClick={() => run(() => rpc.call("sync"))}>
+        {data?.syncing ? "Синхронизация…" : "Обновить и активировать всё"}
+      </button>
+      <button disabled={busy} onClick={() => run(load)}>Проверить статус</button>
     </div>
   </section>;
 }
