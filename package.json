@@ -1,13 +1,14 @@
 {
   "name": "bb-plugin-ryadom-clay-suite",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "keywords": [
     "bb-plugin",
-    "clay",
     "theme",
     "sidebar",
-    "composer"
+    "chat",
+    "installer",
+    "updates"
   ],
   "engines": {
     "bb": ">=0.52",
@@ -15,9 +16,9 @@
   },
   "bb": {
     "name": "Ryadom Clay Suite",
-    "description": "Install, update and activate the Ryadom Clay theme, sidebar and chat together.",
+    "description": "Install and update the Clay theme, sidebar and chat from one panel.",
     "branding": {
-      "icon": "Layers"
+      "icon": "./icon.svg"
     },
     "server": "./server.ts",
     "app": "./app.tsx"
@@ -38,7 +39,7 @@
     "build": "bb plugin build",
     "typecheck": "tsc --noEmit"
   },
-  "description": "Install, update and activate the Ryadom Clay theme, sidebar and chat together.",
+  "description": "Install and update the Clay theme, sidebar and chat from one panel.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/markovpavel32/bb-plugin-ryadom-clay-suite.git"

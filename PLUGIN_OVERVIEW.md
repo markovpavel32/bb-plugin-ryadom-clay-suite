@@ -1,7 +1,15 @@
-On first install, Suite installs missing Clay plugins, updates older versions, enables the components and selects the Clay theme and thread list. This changes your BB appearance. Each plugin runs with full BB server privileges.
+## What changes on install
 
-Open **Plugins → Installed → Ryadom Clay Suite → Settings** and click **Обновить и активировать всё** to repeat the process. Suite checks its own release last. Checks run on first installation and on demand. Removing Suite leaves the components installed.
+Suite installs missing components, updates older versions, enables them and selects the Clay theme and thread list. Each plugin runs with full BB server privileges.
 
-Suite reads stable vX.Y.Z tags from the four markovpavel32/bb-plugin-* repositories on GitHub. Updates may cross major version boundaries. It uses Pavel’s BB Plugins when the catalog matches the release and direct Git installation otherwise. Incompatible, conflicting or pinned installations may require manual intervention. Local path updates switch BB to a new sibling directory and keep the original files. Local edits stay in the previous directory.
+- **Ryadom Clay** sets the light and dark palettes.
+- **Clay Sidebar** groups threads by project and marks unread replies.
+- **Clay Chat** folds the composer as you scroll through history.
 
-Requires BB 0.52 or later, Git, npm and access to GitHub. The settings panel uses Russian labels.
+## Updates and removal
+
+In Suite settings, select **Обновить и активировать всё** to update and activate the collection. Settings use Russian labels. Checks run on first install and on demand. Suite checks its own release last. Removing Suite leaves the components installed.
+
+Suite reads stable GitHub tags from the four Clay repositories owned by markovpavel32. It uses Pavel’s BB Plugins for matching releases and Git directly otherwise. Updates can cross major versions. A local installation moves to a sibling folder, leaving edits in the old copy. Conflicts or pinned versions can require manual action.
+
+Requires BB 0.52+, Git, npm and access to GitHub.
